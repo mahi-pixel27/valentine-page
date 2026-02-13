@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to top, #ffccd5, #ffe6f0);
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 100px;
+}
+
+.question {
+  font-size: 32px;
+  color: #ff1a4d;
+  transition: 0.3s;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 20px;
+  margin: 15px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+  transition: 0.3s;
+}
+
+.yes-button {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+.no-button {
+  background-color: #888;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.hug-section {
+  display: none;
+  margin-top: 30px;
+}
+
+.hug-img {
+  width: 220px;
+  border-radius: 15px;
+}
+
+.love-text {
+  margin-top: 15px;
+  font-size: 30px;
+  color: #ff1744;
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 class="question">Will you be mine? 💕</h1>
+
+  <button class="yes-button">Yes 💖</button>
+  <button class="no-button">No 😢</button>
+
+  <div class="hug-section">
+    <!-- Working direct GIF link -->
+    <img src="https://media.tenor.com/5gGJ6kZrW0MAAAAC/couple-hug.gif"
+         alt="Hug Sticker" class="hug-img">
+    <h2 class="love-text">Love You Forever ❤️</h2>
+  </div>
+</div>
+
+<div class="hearts-container"></div>
+
+<script>
+let messageIndex = 0;
+
+const messages = [
+  "Are you sure? 🥺",
+  "Really sure? 💔",
+  "Think again 😢",
+  "Last chance 😭",
+  "You’re breaking my heart 💔"
+];
+
+const noButton = document.querySelector('.no-button');
+const yesButton = document.querySelector('.yes-button');
+const hugSection = document.querySelector('.hug-section');
+const heartsContainer = document.querySelector(".hearts-container");
+
+function handleNoClick() {
+  noButton.textContent = messages[messageIndex];
+  messageIndex = (messageIndex + 1) % messages.length;
+
+  const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+  if (currentSize < 80) {
+    yesButton.style.fontSize = (currentSize + 8) + "px";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+function handleYesClick() {
+  document.querySelector(".question").style.display = "none";
+  yesButton.style.display = "none";
+  noButton.style.display = "none";
+  hugSection.style.display = "block";
+
+  setInterval(createHeart, 300);
+}
+
+noButton.addEventListener("click", handleNoClick);
+yesButton.addEventListener("click", handleYesClick);
+</script>
+
+</body>
+</html>
